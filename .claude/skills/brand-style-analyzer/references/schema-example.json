@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "brand_name": "My Brand",
+  "video": {"width": 1080, "height": 1920, "fps": 30},
+  "colors": {"primary": "#111827", "text": "#FFFFFF", "accent": "#FACC15", "muted": "#94A3B8"},
+  "subtitles": {"font": "Noto Sans TC", "font_size": 64, "position": "bottom", "bottom_margin_px": 320, "max_lines": 2},
+  "pauses": {"target_long_pause_seconds": 0.3, "preserve_semantic_pauses": true},
+  "animations": {"default": "fade", "highlight": "highlight_pop"},
+  "music": {"preferred_genre": "ambient", "ducking_enabled": true},
+  "editing": {"pace": "balanced"},
+  "evidence": {"status": "draft_requires_review", "note": "Style values are defaults or AI estimates unless linked to measured evidence."}
+}
