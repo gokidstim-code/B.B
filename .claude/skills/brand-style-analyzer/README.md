@@ -7,7 +7,7 @@ This is a portable agent Skill folder, not a deployed one-click app. It performs
 ```bash
 python scripts/setup.py --check
 # Only after reviewing and approving installation:
-python scripts/setup.py --install
+python scripts/setup.py --install          # add --ocr for subtitle OCR
 python scripts/setup.py --check
 ```
 
@@ -21,10 +21,10 @@ After installation, use `.venv/bin/python` (macOS/Linux) or `.venv\Scripts\pytho
 python scripts/analyze.py --input /path/ref_01.mp4 /path/ref_02.mp4 /path/ref_03.mp4 --output output
 ```
 
-Requires Python 3.10+, FFmpeg, FFprobe. Optional: `pip install Pillow` for dominant frame colors.
+Requires Python 3.10+, FFmpeg, FFprobe. Optional: `pip install Pillow` for dominant frame colors; `pip install rapidocr-onnxruntime` (or `setup.py --install --ocr`) for subtitle OCR. Use `--ocr off` to skip OCR, `--ocr-interval` to change sampling (default 1 s).
 
 Then ask your AI assistant to follow `SKILL.md`, inspect `output/frames/`, read `output/metrics.json` and `output/analysis_prompt.md`, and create `style_analysis_report.md` and `brand_style_draft.json`.
 
 ## Scope
-Automated: metadata, sample frames, candidate cuts, acoustic silence, approximate frame palettes, preliminary CSV.
-AI/manual follow-up: subtitle recognition, brand-color interpretation, animation/musical-style judgments, final JSON.
+Automated: metadata, sample frames, candidate cuts, acoustic silence, approximate frame palettes, preliminary CSV; with OCR installed, on-screen text boxes classified as caption / emphasis-or-title / persistent overlay / numeric-UI, caption SRT, caption position, alignment, text-height ratio, text colour, coverage and density, plus annotated evidence frames.
+AI/manual follow-up: checking OCR roles and wording, subtitle styling (outline, box, font category), brand-color interpretation, animation/musical-style judgments, final JSON.
